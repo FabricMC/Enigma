@@ -124,6 +124,8 @@ public class Gui {
 	public final JFileChooser exportJarFileChooser = new JFileChooser();
 	public SearchDialog searchDialog;
 
+	private boolean ignoringParams;
+
 	public Gui(Enigma enigma, Set<EditableType> editableTypes) {
 		this.editableTypes = editableTypes;
 		this.controller = new GuiController(this, enigma);
@@ -677,5 +679,14 @@ public class Gui {
 
 	public boolean isEditable(EditableType t) {
 		return this.editableTypes.contains(t);
+	}
+
+	public void setToIgnoreParams(boolean setTo) {
+		this.ignoringParams = setTo;
+		this.editorTabbedPane.redoHighlights();
+	}
+
+	public boolean isIgnoringParams() {
+		return this.ignoringParams;
 	}
 }

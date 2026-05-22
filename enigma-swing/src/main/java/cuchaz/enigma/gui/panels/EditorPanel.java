@@ -75,6 +75,7 @@ import cuchaz.enigma.translation.mapping.EntryResolver;
 import cuchaz.enigma.translation.mapping.ResolutionStrategy;
 import cuchaz.enigma.translation.representation.entry.ClassEntry;
 import cuchaz.enigma.translation.representation.entry.Entry;
+import cuchaz.enigma.translation.representation.entry.LocalVariableEntry;
 import cuchaz.enigma.utils.I18n;
 import cuchaz.enigma.utils.Pair;
 import cuchaz.enigma.utils.Result;
@@ -603,6 +604,9 @@ public class EditorPanel {
 
 				if (painter != null) {
 					for (Token token : tokens.get(type)) {
+						if(this.shouldIgnoreToken(token))
+							continue;
+
 						EntryReference<Entry<?>, Entry<?>> reference = this.getReference(token);
 						BoxHighlightPainter tokenPainter;
 
@@ -631,6 +635,10 @@ public class EditorPanel {
 			throw new IllegalArgumentException(ex);
 		}
 	}
+
+        public void redoHighlights() {
+		this.setHighlightedTokens(this.source.getHighlightedTokens());
+        }
 
 	@Nullable
 	public EntryReference<Entry<?>, Entry<?>> getCursorReference() {
@@ -701,6 +709,10 @@ public class EditorPanel {
 			next = obfuscatedTokens.higher(token);
 		}
 
+                while(shouldIgnoreToken(next)) {
+			next = obfuscatedTokens.higher(next);
+		}
+
 		if (next == null) {
 			// Wrap to start of document
 			next = obfuscatedTokens.pollFirst();
@@ -709,6 +721,19 @@ public class EditorPanel {
 		if (next != null) {
 			this.navigateToToken(next);
 		}
+	}
+
+	//  If the token should be ignored either when navigating to it or when
+	// highlight boxes are being generated
+	private boolean shouldIgnoreToken(Token token) {
+		if(!this.gui.isIgnoringParams() || token == null)
+			return false;
+
+		EntryReference ref = getReference(token);
+		if(ref == null)
+			return false;
+
+		return ref.entry instanceof LocalVariableEntry;
 	}
 
 	public void navigateToToken(Token token) {

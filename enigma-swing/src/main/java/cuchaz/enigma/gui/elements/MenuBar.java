@@ -19,6 +19,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.KeyStroke;
@@ -68,6 +69,7 @@ public class MenuBar {
 	private final JMenu scaleMenu = new JMenu();
 	private final JMenuItem fontItem = new JMenuItem();
 	private final JMenuItem customScaleItem = new JMenuItem();
+	private final JCheckBoxMenuItem hideParametersItem = new JCheckBoxMenuItem();
 
 	private final JMenu searchMenu = new JMenu();
 	private final JMenuItem searchClassItem = new JMenuItem(GuiUtil.CLASS_ICON);
@@ -125,6 +127,7 @@ public class MenuBar {
 		this.scaleMenu.add(this.customScaleItem);
 		this.viewMenu.add(this.scaleMenu);
 		this.viewMenu.add(this.fontItem);
+		this.viewMenu.add(this.hideParametersItem);
 		ui.add(this.viewMenu);
 
 		this.searchMenu.add(this.searchClassItem);
@@ -158,6 +161,7 @@ public class MenuBar {
 		this.exitItem.addActionListener(_e -> this.gui.close());
 		this.customScaleItem.addActionListener(_e -> this.onCustomScaleClicked());
 		this.fontItem.addActionListener(_e -> this.onFontClicked(this.gui));
+		this.hideParametersItem.addActionListener(_e -> this.onHideParamsClicked());
 		this.searchClassItem.addActionListener(_e -> this.onSearchClicked(SearchDialog.Type.CLASS));
 		this.searchMethodItem.addActionListener(_e -> this.onSearchClicked(SearchDialog.Type.METHOD));
 		this.searchFieldItem.addActionListener(_e -> this.onSearchClicked(SearchDialog.Type.FIELD));
@@ -212,6 +216,7 @@ public class MenuBar {
 		this.scaleMenu.setText(I18n.translate("menu.view.scale"));
 		this.fontItem.setText(I18n.translate("menu.view.font"));
 		this.customScaleItem.setText(I18n.translate("menu.view.scale.custom"));
+		this.hideParametersItem.setText(I18n.translate("menu.view.hideparams"));
 
 		this.searchMenu.setText(I18n.translate("menu.search"));
 		this.searchClassItem.setText(I18n.translate("menu.search.class"));
@@ -340,6 +345,10 @@ public class MenuBar {
 		//			UiConfig.save();
 		//		}
 		FontDialog.display(gui.getFrame());
+	}
+
+	private void onHideParamsClicked() {
+		this.gui.setToIgnoreParams(this.hideParametersItem.isSelected());
 	}
 
 	private void onSearchClicked(SearchDialog.Type type) {
