@@ -138,6 +138,12 @@ public class EditorTabbedPane {
 		}
 	}
 
+	public void redoHighlights() {
+		for(EditorPanel editor : this.editors.values()) {
+			editor.redoHighlights();
+		}
+	}
+
 	@Nullable
 	public EditorPanel getActiveEditor() {
 		return EditorPanel.byUi(this.openFiles.getSelectedComponent());

@@ -56,6 +56,7 @@
 	"menu.view.scale.custom": "Custom...",
 	"menu.view.scale.custom.title": "Custom Scale",
 	"menu.view.font": "Fonts...",
+	"menu.view.hideparams": "Ignore parameters",
 	"menu.view.change.title": "Changes",
 	"menu.view.change.summary": "Changes will be applied after the next restart.",
 	"menu.search": "Search",
